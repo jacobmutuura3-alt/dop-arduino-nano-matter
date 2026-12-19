@@ -1,0 +1,32 @@
+{
+  "title": "Arduino Nano Matter Sensor Calibration",
+  "task_type": "firmware",
+  "board": "Arduino Nano Matter",
+  "hardware": {
+    "adc": "ADS1115-compatible I2C ADC",
+    "i2c_address": "0x48"
+  },
+  "prompt": "agent/PROMPT.md",
+  "environment": [
+    "environment/calibration.csv",
+    "environment/datasheet_extract.txt"
+  ],
+  "verifier": "verifier/report.py",
+  "evaluation": {
+    "raw_adc": 1024,
+    "perfect_error_c_exclusive": 0.5,
+    "partial_error_c_exclusive": 2.0,
+    "scores": {
+      "perfect": 1.0,
+      "partial": 0.6,
+      "fail": 0.0
+    }
+  },
+  "references": [
+    "references/gold.py",
+    "references/naive_a.py",
+    "references/steps.md"
+  ],
+  "network_required": false,
+  "api_keys_required": false
+}
