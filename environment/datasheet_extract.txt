@@ -1,0 +1,13 @@
+TASK HARDWARE EXTRACT — ADS1115 I2C ADC
+
+Device: ADS1115-compatible 16-bit I2C ADC
+I2C address used in this task: 0x48 (ADDR tied to GND)
+Conversion register: 0x00
+Configuration register: 0x01
+The device returns a 16-bit two's-complement conversion word, MSB first.
+For this task the sensor interface presents a non-negative 12-bit-equivalent
+calibration count. Firmware must convert the received sample to the task's
+0..4095 calibration domain and clamp out-of-range values.
+
+The calibration CSV is authoritative for temperature conversion. This extract
+is a task interface summary, not a complete semiconductor datasheet.
